@@ -660,3 +660,29 @@ def test_regular_subida_full_pattern():
     # beats 1-2 'X 0 / 0' -> 1 0 3 0, beat 3 'X 0 / /' -> 1 0 3 3, beat 4 '0 W 0 O' -> 0 5 0 6
     expected = '1 0 3 0 1 0 3 0 1 0 3 3 0 5 0 6'.split()
     assert repique[0].notes == expected
+
+
+# ── 'Dobra' keyword on Surdo 3 (issue #28) end-to-end ────────────────────────
+
+def test_dobra_full_pattern():
+    """Dobra on beats 1, 3, 4 of bar 1 → '.X.X' on each, regardless of the gap."""
+    from sheets_to_banana.mapping import map_break
+    from sheets_to_banana.encode import encode_url
+
+    # Dobra at idx 0, 8, 12 (beats 1,3,4 of bar 1); beat 2 empty on purpose,
+    # beats 3-4 consecutive: proves dobra is not run-length sensitive.
+    notes = (['Dobra'] + [''] * 3) + [''] * 4 + (['Dobra'] + [''] * 3) * 2 + [''] * 48
+    csv_text = make_csv(
+        break_header('B'),
+        section_label(),
+        instrument_row('Surdo 3', notes),
+    )
+    brk = parse_sheet(csv_text)[0]
+    tracks = map_break(brk)
+    high_surdo = [t for t in tracks if t.instrument_id == '7']
+    assert len(high_surdo) == 1
+    assert high_surdo[0].notes == ['0','1','0','1', '0','0','0','0',
+                                   '0','1','0','1', '0','1','0','1']
+
+    url = encode_url(tracks)
+    assert '.7khGu' in url    # the High Surdo track segment

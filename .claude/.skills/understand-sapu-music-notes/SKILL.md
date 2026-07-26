@@ -118,19 +118,26 @@ Each non-empty cell in the note area (cols 1–64) contains one character (or a 
 
 ---
 
-## Keyword values: "Levada" and "Virada"
+## Keyword values: "Levada", "Virada", "Corte", "Subida", "Dobra"
 
-Some cells contain the text **`Levada`** or **`Virada`** instead of a single note character.  
+Some cells contain a keyword instead of a single note character.  
 These are **merged cells** in the original Google Sheet; in CSV they appear in the first column of the merged region, with the remaining columns empty.
 
-| Keyword | Meaning |
-|---|---|
-| `Levada` | The instrument plays its standard groove pattern for the duration of the merged cell (one beat or one full bar) |
-| `Virada` | The instrument plays a standard fill/transition pattern for the duration of the merged cell |
+| Keyword | Instrument | Meaning |
+|---|---|---|
+| `Levada` | all | standard groove for the merged span |
+| `Virada` | all | standard fill/transition for the merged span |
+| `Corte` | Surdo 3 | run-length cut: mid beats `..X.`, final beat `.X.X` |
+| `Subida` | Repique | run-length build-up: lead `X./.`, penultimate `X.//`, last `.W.O` |
+| `Dobra` | Surdo 3 | always `.X.X`, one beat, independent of neighbours |
 
 The merge span tells you the scope:
 - If the keyword repeats every 4 columns (`Levada,,,,Levada,,,,…`), the scope is **one beat per occurrence**.
 - If the keyword appears once and the next 15 columns are empty, the scope is **one full bar**.
+
+`Corte` and `Subida` are run-length shorthands — their shape depends on how
+many consecutive beats carry the same keyword. `Dobra` is not: every `Dobra`
+beat is `.X.X` regardless of what comes before or after it.
 
 ---
 
@@ -143,7 +150,7 @@ Surdo 1a/"2a",  Levada,,,,  Levada,,,,  Levada,,,,  X,,,  ,,,,,,,,,,,,,  1,,,,  
 - Bar 1, beat 1: Levada (standard groove)
 - Bar 1, beat 2: Levada
 - Bar 1, beat 3: Levada
-- Bar 1, beat 4: X (hit — the "corte"/cut)
+- Bar 1, beat 4: X (a plain hit — not the `Corte` keyword, just the note character)
 - Bar 2: rests until beat 4
 - Bar 2, beat 4: "1" — Surdo 1 enters
 - Bar 3–4: alternating 1 / 2 every beat — classic surdo call-and-response re-enters

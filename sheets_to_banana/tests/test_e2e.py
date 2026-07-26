@@ -28,14 +28,16 @@ LIVE_SHEET_URL = (
 EXPECTED_URLS: list[str] = [
     'https://bananadrum.net/?t=Levada&a2=4-4.120.1.1-4.16.5Bn6Xf3.9Hgm.8SLHS.319000000-3nq',
     'https://bananadrum.net/?t=Virada&a2=4-4.120.1.1-4.16.5BlG4mb.74Tw',
+    'https://bananadrum.net/?t=Dobra&a2=4-4.120.1.1-4.16.7kvUj',
 ]
 
 
 def canonical_csv() -> str:
-    """Broad multi-break sheet: keywords (levada/virada/corte), 6/8 polyrhythm, surdo split."""
+    """Broad multi-break sheet: keywords (levada/virada/corte/dobra), 6/8 polyrhythm, surdo split."""
     levada_beat = ['levada'] + [''] * 3
     virada_beat = ['Virada'] + [''] * 3
     corte_beat = ['Corte'] + [''] * 3
+    dobra_beat = ['Dobra'] + [''] * 3
 
     return make_csv(
         break_header('E2E Test Song'),
@@ -51,6 +53,11 @@ def canonical_csv() -> str:
         section_label('1 - 4'),
         instrument_row('Caixa', virada_beat * 2 + [''] * 56),
         instrument_row('Surdo 3', [''] * 4 + corte_beat * 3 + [''] * 48),
+
+        empty_row(),
+        break_header('Dobra'),
+        section_label('1 - 4'),
+        instrument_row('Surdo 3', dobra_beat + [''] * 4 + dobra_beat * 2 + [''] * 48),
     )
 
 
