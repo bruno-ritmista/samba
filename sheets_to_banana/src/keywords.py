@@ -24,6 +24,9 @@ _KEYWORD_TABLE: dict[tuple[str, str], list[str]] = {
     ('virada', 'tamborim'):     'X x x x X 0 x 0'.split(),
     ('virada', 'chocalho'):     'X x x x X 0 x 0'.split(),
     ('virada', 'agogo'):        'L 0 0 H H 0 L 0'.split(),
+    # 'Dobra' on Surdo 3 is a fixed one-beat pattern, unlike Corte/Subida:
+    # it never looks ahead at neighbouring cells.
+    ('dobra', 'high_surdo'):    '0 X 0 X'.split(),
 }
 
 # 'Corte' on Surdo 3 (high_surdo) is not a fixed pattern but a run-length

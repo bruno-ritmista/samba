@@ -86,3 +86,36 @@ def test_subida_unsupported_for_other_instruments():
     cells = ['Subida'] + [''] * 63
     result = expand_keywords('Caixa', cells)
     assert result[0:4] == ['0', '0', '0', '0']
+
+
+# ── 'Dobra' on Surdo 3 (issue #28) ───────────────────────────────────────────
+#
+# Unlike Corte/Subida, `Dobra` is a fixed one-beat pattern with no
+# look-ahead: every Dobra beat expands to '0 X 0 X', regardless of neighbours.
+
+
+def test_dobra_pattern():
+    """A single Dobra on beat 1 → '0 X 0 X'."""
+    cells = ['Dobra'] + [''] * 63
+    assert _corte_beat(cells, 0) == '0 X 0 X'.split()
+
+
+def test_dobra_consecutive_unchanged():
+    """Four consecutive Dobra beats each expand to '0 X 0 X' (no run-length)."""
+    cells = (['Dobra'] + [''] * 3) * 4 + [''] * 48
+    for beat in range(4):
+        assert _corte_beat(cells, beat) == '0 X 0 X'.split()
+
+
+def test_dobra_case_insensitive():
+    """'DOBRA', 'Dobra', and 'dobra' all expand identically."""
+    for keyword in ('DOBRA', 'Dobra', 'dobra'):
+        cells = [keyword] + [''] * 63
+        assert _corte_beat(cells, 0) == '0 X 0 X'.split()
+
+
+def test_dobra_unsupported_for_other_instruments():
+    """Dobra on a non-High-Surdo row falls back to rests (unsupported keyword)."""
+    cells = ['Dobra'] + [''] * 63
+    result = expand_keywords('Caixa', cells)
+    assert result[0:4] == ['0', '0', '0', '0']
