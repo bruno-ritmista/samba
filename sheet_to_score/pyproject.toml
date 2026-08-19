@@ -8,6 +8,9 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["requests>=2.31.0"]
 
+[project.scripts]
+sheet_to_score = "sheet_to_score.__main__:main"
+
 [tool.setuptools]
 packages = ["sheet_to_score"]
 
