@@ -183,6 +183,19 @@ voices with barlines joined, `M:4/4`, 16th-note resolution, no
 Instrument-to-staff-position mapping is defined as constants
 and will be tuned during validation.
 
+**Increment 5 result (validated end-to-end, real CSV → parse_sheet
+→ map_break_to_abc → abcm2ps → gs → PDF):** abcm2ps aborts the
+*entire* render with `Internal error: Too many voices per staff`
+once more than 4 voices share one `%%score` group **and** any of
+them use a per-voice `%%map` — confirmed by bisection (4 works, 5
+fails; without maps even 6 plain voices were fine, so the cap is
+specific to maps). With up to 9 instruments, `mapping.py` chunks
+voices into multiple `%%score` staff groups of at most 4
+(`%%score (1 2 3 4) (5 6 7 8) (9)`) — barlines still stay joined
+across the whole system regardless of how many groups it's split
+into, so this doesn't violate the "grouping all voices with
+barlines joined" goal above.
+
 ### Increment 6 — render ABC notes to PDF
 
 Writes the assembled ABC string to a temp `.abc` file and runs
