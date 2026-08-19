@@ -62,6 +62,26 @@ increments in. If that spike fails or proves impractical,
 reconsider the engine (LilyPond and Verovio are the next
 candidates) before continuing.
 
+**Increment 1 result (validated locally, abcm2ps 8.14.18 +
+Ghostscript 10.02.1):** the pipeline renders a legible PDF.
+`heads=<name>` in `%%map` does **not** accept built-in keywords
+like `normal`/`triangle`/`cross`/`diamond` — every value tried
+failed with a PostScript `/undefined` error at the `gs` step.
+Custom noteheads require hand-drawn PostScript, registered via
+`%%beginps nosvg ... %%endps` as a procedure whose name matches
+`heads=`, e.g.:
+```
+%%beginps nosvg
+/accent{1.2 SLW M -2.4 4.8 RM 2.4 8.0 RL 2.4 -7.4 RL -1.0 0.0 RL -1.8 6.4 RL stroke}!
+%%endps
+%%map drum ^c heads=accent print=c
+%%voicemap drum
+```
+So Increment 5 needs one small hand-written PS proc per notehead
+type (accent, ghost, open, muted, rim, buzz, slap) instead of a
+simple keyword lookup — more PostScript, but the same overall
+approach; no need to reconsider the engine.
+
 ## Dependencies (installed at Colab runtime)
 
 - `abcm2ps` (ABC → PostScript)
