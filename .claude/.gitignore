@@ -3,6 +3,6 @@
 */
 
 # Track specific subdirectories and files
-!.skills/understand-bananadrum/
-!.skills/understand-sapu-music-notes/
+!skills/understand-bananadrum/
+!skills/understand-sapu-music-notes/
 !.gitignore
