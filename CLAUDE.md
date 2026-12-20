@@ -79,7 +79,7 @@ Each track is a base-N integer (N = number of hit styles + 1) encoded in custom 
 
 ## Domain Skills
 
-Two Claude skills in `.claude/.skills/` capture domain knowledge not derivable from the code:
+Two Claude skills in `.claude/skills/` capture domain knowledge not derivable from the code:
 
 - `understand-bananadrum/` — BananaDrum web app URL schema and architecture
 - `understand-sapu-music-notes/` — samba music theory and notation conventions
