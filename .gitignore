@@ -37,3 +37,9 @@ output/
 
 # Built website
 _site/
+
+# hand-over and design plans
+**/doc/plan
+**/doc/plans
+**/docs/plan
+**/docs/plans
