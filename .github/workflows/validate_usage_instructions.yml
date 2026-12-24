@@ -65,6 +65,7 @@ jobs:
           echo "✓ Mode B passed (no import errors)"
 
       - name: Validate Mode C - Notebook execution
+        if: hashFiles(format('{0}/deployment/*.ipynb', matrix.tool)) != ''
         run: |
           pip install ${{ matrix.tool }}/
           pip install nbconvert jupyter
