@@ -34,3 +34,9 @@ build/
 
 # banana_to_pdf
 output/
+
+# hand-over and design plans
+**/doc/plan
+**/doc/plans
+**/docs/plan
+**/docs/plans
