@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+# Covers the tests too: otherwise a push with slow tests can publish over a newer one.
+concurrency:
+  group: pages-${{ github.ref }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -40,8 +44,6 @@ jobs:
       contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
