@@ -65,7 +65,7 @@ The script prints the BananaDrum URL to stdout.
 
 ## Working on the web page
 
-The page is in [`site/`](../site) and runs the code in `src/` in the browser. See the [deployment document](doc/deployment-plan.md) for how it works. To preview it, run this from the repository root, then open http://localhost:8000/sheets_to_banana/:
+The page is in [`site/`](../site) and runs the code in `src/` in the browser. See the [deployment document](docs/deployment-plan.md) for how it works. To preview it, run this from the repository root, then open http://localhost:8000/sheets_to_banana/:
 
 ```bash
 python scripts/build_site.py

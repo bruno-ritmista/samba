@@ -49,7 +49,7 @@ CI runs on Python 3.13/Ubuntu via three workflows: `validate_usage_instructions.
 
 ## Website
 
-`site/` is a static site on GitHub Pages: https://bruno-ritmista.github.io/samba/. Each tool has its own subpage. `site/sheets_to_banana/` runs the unchanged code from `sheets_to_banana/src/` in the browser through Pyodide. `scripts/build_site.py` builds `_site/` (not committed) from both. See `sheets_to_banana/doc/deployment-plan.md`.
+`site/` is a static site on GitHub Pages: https://bruno-ritmista.github.io/samba/. Each tool has its own subpage. `site/sheets_to_banana/` runs the unchanged code from `sheets_to_banana/src/` in the browser through Pyodide. `scripts/build_site.py` builds `_site/` (not committed) from both. See `sheets_to_banana/docs/deployment-plan.md`.
 
 ## Architecture: sheets_to_banana
 
