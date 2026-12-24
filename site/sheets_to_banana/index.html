@@ -12,12 +12,17 @@
 <header><a href="../"><img src="../assets/logo.png" alt="" width="38" height="38">Sapucaiu no Samba</a></header>
 <main>
   <h1>sheets_to_banana</h1>
-  <p>Converts samba percussion notes from a Google Sheet into <a href="https://bananadrum.net" target="_blank" rel="noopener">BananaDrum</a> links.</p>
-  <ol>
-    <li>Copy the <a href="https://docs.google.com/spreadsheets/d/1NL_UpLsLf1YSnPphxxP7Mdu-IdTzckSYDjZsCih0LCw/edit?gid=991712970#gid=991712970" target="_blank" rel="noopener">template</a> and enter your notes.</li>
-    <li>Share your sheet as <a href="https://support.google.com/drive/answer/2494822?hl=en&amp;co=GENIE.Platform%3DDesktop#zippy=%2Cshare-a-single-file%2Cshare-a-file-or-folder-publicly" target="_blank" rel="noopener">“Anyone with the link”</a>.</li>
-    <li>Copy the link from the address bar, paste it below and click Convert.</li>
-  </ol>
+  <p>Converts samba percussion notes from custom table-based format (from Google Sheets) into a <a href="https://bananadrum.net" target="_blank" rel="noopener">BananaDrum</a> link.</p>
+  <details>
+    <summary>How to use</summary>
+    <p>Before running this converter, create samba percussion notes using this <a href="https://docs.google.com/spreadsheets/d/1NL_UpLsLf1YSnPphxxP7Mdu-IdTzckSYDjZsCih0LCw/edit?gid=991712970#gid=991712970" target="_blank" rel="noopener">Google Sheets template</a>, then copy the link from the address bar (the Google Sheets file must be set to <a href="https://support.google.com/drive/answer/2494822?hl=en&amp;co=GENIE.Platform%3DDesktop#zippy=%2Cshare-a-single-file%2Cshare-a-file-or-folder-publicly" target="_blank" rel="noopener">Anyone with the link can view</a>).</p>
+    <p>Then follow these steps:</p>
+    <p><strong>Step 1) (mandatory)</strong> Paste the copied link below in the field Google Sheets link.</p>
+    <p><strong>Step 2) (optional)</strong> If the worksheet contains more than one break, you may choose to convert all or a single break (1 = first break, 2 = second, etc.). <strong>Leave this field empty</strong> to generate links for <strong>all breaks</strong>.</p>
+    <p><strong>Step 3) (optional)</strong> You may choose the playback speed of the BananaDrum link in BPM (default = 110).</p>
+    <p><strong>Step 4) (optional)</strong> For test purposes only: You may choose to run a test version of the conversion tool by opening Advanced and selecting the corresponding branch name. <strong>Keep main selected to run the standard version.</strong></p>
+    <p>Click Convert to generate the BananaDrum link.</p>
+  </details>
 
   <form class="card" id="form">
     <label for="link">Google Sheets link</label>
