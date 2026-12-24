@@ -111,7 +111,7 @@ def test_branch_selector(page):
     page.route('https://raw.githubusercontent.com/**', github_file)
     mock_sheet(page, 'Levada')
 
-    page.click('summary')
+    page.click('#advanced summary')
     page.select_option('#branch', 'feature/test')
     result = convert(page, SHEET)
     expect(result).to_contain_text('feature/test')
