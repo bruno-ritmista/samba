@@ -55,7 +55,7 @@ The notebook installs the banana_to_pdf Python module from GitHub via `uv pip in
 | Colab outages or free tier quota exceeded | **Accepted.** If Colab hits quota, the notebook opens but cells fail to run. No fallback or status page planned at this stage. |
 | Session timeout after ~12 hours | **Accepted.** Users authenticate once per session. Session keep-alive reduces frequency of kernel restarts within the 12-hour window. |
 | Mobile users cannot use the notebook effectively | **Accepted.** Desktop-only. Documented explicitly. |
-| 6/8 polyrhythm sections are skipped, not rendered | **Accepted.** Out of scope for this iteration (see `doc/design-plan.md`). Affected instruments still render their non-polyrhythm notes, with a warning. |
+| 6/8 polyrhythm sections are skipped, not rendered | **Accepted.** Out of scope for this iteration (see `docs/design-plan.md`). Affected instruments still render their non-polyrhythm notes, with a warning. |
 
 ---
 

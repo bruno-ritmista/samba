@@ -12,21 +12,21 @@
 
 ## Increment plan & status
 
-Increments mirror the pipeline stages (confirmed with user 2026-07-01, one increment per stage, same pattern as `sheets_to_banana/doc/PLAN.md`).
+Increments mirror the pipeline stages (confirmed with user 2026-07-01, one increment per stage, same pattern as `sheets_to_banana/docs/plans/design-plan.md`).
 
 | # | Increment | Scope | Status |
 |---|---|---|---|
 | 1 | Repo setup + `decode.py` | Worktree/branch (`banana_to_pdf` at `C:/Users/bruno/git/samba/banana-to-pdf`), README row, `decode_url()` + `RawTrack`/`DecodedArrangement`, `test_decode.py` (round-trip vs. `sheets_to_banana`'s verified anchor URLs + real-world BananaDrum URLs) | **Done** |
 | 2 | `mapping.py` | Authoritative `INSTRUMENTS`/`GLYPHS` tables, surdo merge, drop-empty-rows, `map_tracks()` | **Done** |
 | 3 | `render.py` | fpdf2 A4 grid renderer, 4-bar systems, pagination, title hyperlink, Unicode font | **Done** |
-| 4 | `__main__.py` + packaging | CLI (`decode_url` → `map_tracks` → `render_pdf`), `requirements.txt`, `doc/requirements-dev.txt`, `pyproject.toml` console-script entry | **Done** |
+| 4 | `__main__.py` + packaging | CLI (`decode_url` → `map_tracks` → `render_pdf`), `requirements.txt`, `docs/requirements-dev.txt`, `pyproject.toml` console-script entry | **Done** |
 | 5 | Colab notebook | `deployment/banana_to_pdf.ipynb` mirroring `sheets_to_banana.ipynb` | **Done** |
 
 **Increment 1 implementation notes (for continuing in another session):**
 - `src/decode.py` — `decode_url()`, `_decode_url_number()`, `_decode_notes()`, dataclasses `RawTrack`/`DecodedArrangement`. `_B64` and `_INSTRUMENT_BASE` defined locally (not imported from `sheets_to_banana`, per "Reuse / reference" below).
 - `tests/test_decode.py` — 11 tests passing, including the two anchors from `sheets_to_banana/tests/test_encode.py` (`test_low_surdo_beat_2_and_4`, `test_encode_url_with_polyrhythm_verified`) decoded in reverse.
 - Manually smoke-tested against two real bananadrum.net URLs (20-bar and 15-bar breaks with mixed polyrhythm/non-polyrhythm tracks) — title/tempo/n_bars parsed correctly, non-polyrhythm tracks padded to the right length, polyrhythm tracks correctly detected and skipped with a warning.
-- `pyproject.toml` created for `pip install -e .` (needed for `banana_to_pdf.*` imports to resolve in tests); `requirements.txt` / `doc/requirements-dev.txt` deferred to Increment 4 since no new dependency is needed until `render.py` (fpdf2).
+- `pyproject.toml` created for `pip install -e .` (needed for `banana_to_pdf.*` imports to resolve in tests); `requirements.txt` / `docs/requirements-dev.txt` deferred to Increment 4 since no new dependency is needed until `render.py` (fpdf2).
 - Next step for Increment 2: read `INSTRUMENTS`/`GLYPHS` design already spec'd under "New tool structure" → `src/mapping.py` below; no new open decisions expected, should be a straight implementation.
 
 **Increment 2 implementation notes (for continuing in another session):**
@@ -45,7 +45,7 @@ Increments mirror the pipeline stages (confirmed with user 2026-07-01, one incre
 - Cell width is derived (`(page_width - margins - label_width) / 64`), not hardcoded to the plan's ~2.6mm starting guess — `_LABEL_WIDTH_MM` (34mm, sized for "Repinique (Whippy)") is the tunable knob instead.
 - `tests/test_render.py` — 3 tests: non-empty file written, small arrangement fits one page, a 200-bar arrangement forces ≥2 pages.
 - `fpdf2` was `pip install`ed into the dev environment for this increment but **not yet** added to `requirements.txt` — that formalization is Increment 4 per the plan, along with wiring `assets/DejaVuSans.ttf` into package data (it currently resolves via a path relative to `src/`, which works for editable installs but needs an explicit package-data entry once this is a real wheel/sdist install, e.g. via Colab).
-- Next step for Increment 4: `src/__main__.py` CLI + `requirements.txt` (`fpdf2>=2.7`) + `doc/requirements-dev.txt` (`pytest>=8.0.0`) + package-data wiring for the font, per the plan below.
+- Next step for Increment 4: `src/__main__.py` CLI + `requirements.txt` (`fpdf2>=2.7`) + `docs/requirements-dev.txt` (`pytest>=8.0.0`) + package-data wiring for the font, per the plan below.
 
 **Post-Increment-3 revision (2026-07-01, user reviewed a real render against a WebGUI screenshot):**
 - **Glyph table replaced.** The real GUI reuses one shared glyph vocabulary across instruments for equivalent hit *kinds*, rather than a bespoke set per instrument: `X`=strong/center accent, `x`=light/edge/ghost, `○`=open, `●`=filled/muted/bass, `⁂`=rimshot, `/`=buzz, `✱`=slap, `↓ v ^ ↑`=Agogô low-low/low/high/high-high (2-bell Agogô reuses 4-Bell's middle two, `v`/`^`). Repinique's "rim" (`◠`) is the one style with no cross-instrument match. Read off the screenshot at low confidence on a few cells — flagged as still tunable, same as before.
@@ -174,7 +174,7 @@ Exact inverse of `encode.py`:
 - Pipeline: `decode_url` → `map_tracks` → `render_pdf`; `logging.basicConfig(level=INFO, stream=sys.stderr)`; print the saved path.
 
 ### Packaging
-- `requirements.txt`: `fpdf2>=2.7`. `doc/requirements-dev.txt`: `pytest>=8.0.0`.
+- `requirements.txt`: `fpdf2>=2.7`. `docs/requirements-dev.txt`: `pytest>=8.0.0`.
 - `pyproject.toml`/`setup.cfg` mirroring `sheets_to_banana` (console-script entry + package data for the bundled font).
 
 ### `deployment/banana_to_pdf.ipynb`
@@ -189,7 +189,7 @@ Copy the `sheets_to_banana.ipynb` pattern: one form-mode cell with `#@param` inp
 | `banana_to_pdf/src/mapping.py` | authoritative id/style tables + Unicode `GLYPHS` + surdo merge |
 | `banana_to_pdf/src/render.py` | fpdf2 A4 grid renderer |
 | `banana_to_pdf/tests/test_decode.py` / `test_render.py` | pytest |
-| `banana_to_pdf/requirements.txt`, `doc/requirements-dev.txt`, `pyproject.toml` | packaging |
+| `banana_to_pdf/requirements.txt`, `docs/requirements-dev.txt`, `pyproject.toml` | packaging |
 | `banana_to_pdf/deployment/banana_to_pdf.ipynb` | Colab |
 | `banana_to_pdf/assets/DejaVuSans.ttf` | Unicode font for glyphs |
 | root `README.md` | add tool row |

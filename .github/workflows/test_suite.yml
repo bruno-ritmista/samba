@@ -40,5 +40,5 @@ jobs:
         working-directory: ${{ matrix.tool }}
         run: |
           pip install .
-          pip install -r doc/requirements-dev.txt
+          pip install -r docs/requirements-dev.txt
           pytest tests/ -v

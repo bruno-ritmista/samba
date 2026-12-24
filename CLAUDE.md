@@ -14,7 +14,7 @@ Run from the `sheets_to_banana/` directory:
 
 ```bash
 # Install dev dependencies
-pip install -r doc/requirements-dev.txt   # adds pytest
+pip install -r docs/requirements-dev.txt   # adds pytest
 
 # Run all tests
 pytest tests/ -v
@@ -90,7 +90,7 @@ Each track is a base-N integer (N = number of hit styles + 1) encoded in custom 
 | `src/keywords.py` | Keyword lookup table and expansion logic |
 | `src/mapping.py` | Instrument/note → BananaDrum ID translation |
 | `src/encode.py` | Base-64 encoding; polyrhythm encoding; full URL assembly |
-| `doc/design-plan.md` | 8 completed increments; explains the motivation behind each piece |
+| `docs/design-plan.md` | 8 completed increments; explains the motivation behind each piece |
 | `deployment/sheets_to_banana.ipynb` | Google Colab notebook for end users |
 
 ## Domain Skills

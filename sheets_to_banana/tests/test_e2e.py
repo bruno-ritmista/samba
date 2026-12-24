@@ -6,7 +6,7 @@ contain. Regenerate the sheet content with:
     python tests/test_e2e.py
 
 then paste the printed CSV into LIVE_SHEET_URL (view-only, populated by hand —
-see doc/e2e_test_plan.md for why there is no Sheets-API writer).
+see docs/e2e_test_plan.md for why there is no Sheets-API writer).
 """
 
 import os
