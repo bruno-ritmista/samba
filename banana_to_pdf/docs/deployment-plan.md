@@ -39,7 +39,7 @@ Users who can open a web link and operate a simple website, but don't use comput
 ---
 
 ## Session Persistence
-To minimise how often users are interrupted by Colab session timeouts, the notebook runs a background daemon thread on startup that prevents the Python kernel from being killed due to inactivity (same pattern as `sheets_to_banana`'s notebook). This extends the kernel's active window up to Colab's free tier maximum (~12 hours). It does not bypass Colab's hard session limits.
+To minimise how often users are interrupted by Colab session timeouts, the notebook runs a background daemon thread on startup that prevents the Python kernel from being killed due to inactivity. This extends the kernel's active window up to Colab's free tier maximum (~12 hours). It does not bypass Colab's hard session limits.
 
 ---
 

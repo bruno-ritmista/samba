@@ -91,7 +91,6 @@ Each track is a base-N integer (N = number of hit styles + 1) encoded in custom 
 | `src/mapping.py` | Instrument/note → BananaDrum ID translation |
 | `src/encode.py` | Base-64 encoding; polyrhythm encoding; full URL assembly |
 | `docs/design-plan.md` | 8 completed increments; explains the motivation behind each piece |
-| `deployment/sheets_to_banana.ipynb` | Google Colab notebook for end users |
 
 ## Domain Skills
 
