@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheets_to_banana – Sapucaiu no Samba</title>
+<meta name="theme-color" content="#ed7f07">
+<link rel="icon" href="../assets/icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header><a href="../"><img src="../assets/logo.png" alt="" width="38" height="38">Sapucaiu no Samba</a></header>
+<main>
+  <h1>sheets_to_banana</h1>
+  <p>Converts samba percussion notes from a Google Sheet into <a href="https://bananadrum.net" target="_blank" rel="noopener">BananaDrum</a> links.</p>
+  <ol>
+    <li>Copy the <a href="https://docs.google.com/spreadsheets/d/1NL_UpLsLf1YSnPphxxP7Mdu-IdTzckSYDjZsCih0LCw/edit?gid=991712970#gid=991712970" target="_blank" rel="noopener">template</a> and enter your notes.</li>
+    <li>Share your sheet as <a href="https://support.google.com/drive/answer/2494822?hl=en&amp;co=GENIE.Platform%3DDesktop#zippy=%2Cshare-a-single-file%2Cshare-a-file-or-folder-publicly" target="_blank" rel="noopener">“Anyone with the link”</a>.</li>
+    <li>Copy the link from the address bar, paste it below and click Convert.</li>
+  </ol>
+
+  <form class="card" id="form">
+    <label for="link">Google Sheets link</label>
+    <input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the link here">
+
+    <label for="break">Break number (optional)</label>
+    <input id="break" autocomplete="off" inputmode="numeric" placeholder="Empty = all breaks, 1 = first break">
+
+    <label for="tempo">Tempo in BPM</label>
+    <input id="tempo" autocomplete="off" value="110">
+
+    <details id="advanced">
+      <summary>Advanced</summary>
+      <label for="branch">Version of the converter (branch), for testing only</label>
+      <select id="branch"><option>main</option></select>
+      <p id="branch-status" role="status"></p>
+    </details>
+
+    <button id="convert">Convert</button>
+  </form>
+
+  <div class="card" id="result" aria-live="polite"></div>
+
+  <p>Something not working? See the <a href="https://github.com/bruno-ritmista/samba/blob/main/sheets_to_banana/FAQ.md">FAQ</a> or <a href="https://github.com/bruno-ritmista/samba/issues">report a problem on GitHub</a>.</p>
+</main>
+
+<script type="module">
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
+const GITHUB = "https://api.github.com/repos/bruno-ritmista/samba";
+const LOAD_FAILED = "❌ The converter could not be loaded. Please check your internet connection and reload the page.";
+const OFFLINE = "❌ Could not reach Google Sheets — check your internet connection and try again.";
+
+const $ = id => document.getElementById(id);
+
+// Sheet content comes from other people: only ever insert it as text, and link only to BananaDrum.
+function show(text) {
+  $("result").replaceChildren(...text.split(/(https:\/\/bananadrum\.net\/\S*)/).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const link = document.createElement("a");
+    link.href = part;
+    link.textContent = "BananaDrum link"; // the address itself is too long to show
+    link.target = "_blank";
+    link.rel = "noopener";
+    return link;
+  }));
+}
+
+async function get(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw Object.assign(new Error(`${response.status} ${url}`), { status: response.status });
+  return response;
+}
+
+const folder = branch => "/code/" + encodeURIComponent(branch);
+const loaded = new Set(["main"]);
+
+async function loadConverter() {
+  const { loadPyodide } = await import(PYODIDE);
+  const [py, code, zip] = await Promise.all([
+    loadPyodide(),
+    get("convert.py").then(r => r.text()),
+    get("sheets_to_banana.zip").then(r => r.arrayBuffer()),
+  ]);
+  await py.loadPackage("requests");
+  py.runPython("import requests"); // loadPackage only logs a failed download; this throws
+  py.FS.mkdirTree(folder("main"));
+  py.unpackArchive(zip, "zip", { extractDir: folder("main") });
+  py.runPython(code);
+  return py;
+}
+
+const converter = loadConverter();
+converter.catch(error => { console.error(error); show(LOAD_FAILED); });
+
+async function loadBranch(py, branch) {
+  if (loaded.has(branch)) return;
+  const files = await (await get(`${GITHUB}/contents/sheets_to_banana/src?ref=${encodeURIComponent(branch)}`)).json();
+  const sources = await Promise.all(files.filter(f => f.name.endsWith(".py"))
+    .map(async f => [f.name, await (await get(f.download_url)).text()]));
+  const target = `${folder(branch)}/sheets_to_banana`;
+  py.FS.mkdirTree(target);
+  for (const [name, source] of sources) py.FS.writeFile(`${target}/${name}`, source);
+  loaded.add(branch);
+}
+
+async function convert(link, breakNumber, tempo, branch) {
+  let py;
+  show("⌛ Loading the converter…");
+  try { py = await converter; } catch { return show(LOAD_FAILED); }
+
+  if (!navigator.onLine) return show(OFFLINE);
+
+  show("⌛ Converting…");
+  try {
+    await loadBranch(py, branch);
+  } catch (error) {
+    console.error(error);
+    return show(error.status === 404
+      ? `❌ Branch "${branch}" doesn't contain sheets_to_banana. Please choose another one.`
+      : `❌ Could not load branch "${branch}" from GitHub. Please try again later, or choose "main".`);
+  }
+
+  await new Promise(done => setTimeout(done, 50)); // let the browser draw: Python blocks the page
+  py.globals.get("use_code")(folder(branch));
+  const output = py.globals.get("convert")(link, breakNumber, tempo);
+  show((branch === "main" ? "" : `Converted with branch "${branch}".\n\n`) + output.trimEnd());
+}
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("convert").disabled = true;
+  try {
+    await convert($("link").value, $("break").value, $("tempo").value, $("branch").value);
+  } catch (error) {
+    console.error(error);
+    show("❌ Something went wrong. Please reload the page and try again.");
+  } finally {
+    $("convert").disabled = false;
+  }
+});
+
+// GitHub allows only 60 requests per hour and address, so ask for the branches only when needed.
+let branchesRequested = false;
+$("advanced").addEventListener("toggle", async () => {
+  if (!$("advanced").open || branchesRequested) return;
+  branchesRequested = true;
+  $("branch-status").textContent = "Loading the list of branches…";
+  try {
+    const branches = await (await get(`${GITHUB}/branches?per_page=100`)).json();
+    $("branch").append(...branches.filter(b => b.name !== "main").map(b => new Option(b.name)));
+    $("branch-status").textContent = "";
+  } catch (error) {
+    console.error(error);
+    branchesRequested = false; // reopening tries again
+    $("branch-status").textContent = "Could not load the other branches from GitHub. You can still convert with main.";
+  }
+});
+</script>
+</body>
+</html>

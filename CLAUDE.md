@@ -33,7 +33,23 @@ pip install -r requirements.txt
 python sheets_to_banana <sheets_url> [--break BREAK] [--tempo TEMPO]
 ```
 
-CI runs on Python 3.13/Ubuntu via two workflows: `validate_usage_instructions.yml` (checks direct-run and pip-install modes) and `test_suite.yml` (runs pytest after validation passes).
+Run from the repository root, for the website:
+
+```bash
+# Preview at http://localhost:8000/sheets_to_banana/ (rebuild after each change)
+python scripts/build_site.py
+python -m http.server -d _site
+
+# Browser tests (build the site themselves; need Google Chrome)
+pip install pytest playwright requests
+pytest site/tests -v
+```
+
+CI runs on Python 3.13/Ubuntu via three workflows: `validate_usage_instructions.yml` (checks direct-run and pip-install modes), `test_suite.yml` (runs pytest after validation passes) and `pages.yml` (runs the browser tests, and publishes the website from `main`).
+
+## Website
+
+`site/` is a static site on GitHub Pages: https://bruno-ritmista.github.io/samba/. Each tool has its own subpage. `site/sheets_to_banana/` runs the unchanged code from `sheets_to_banana/src/` in the browser through Pyodide. `scripts/build_site.py` builds `_site/` (not committed) from both. See `sheets_to_banana/doc/deployment-plan.md`.
 
 ## Architecture: sheets_to_banana
 
