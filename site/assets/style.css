@@ -1,0 +1,47 @@
+/* Look based on https://github.com/Sapucaiu-no-Samba/sapucaiu */
+@font-face { font-family: Caprasimo; font-display: swap; src: url("caprasimo-latin.woff2") format("woff2"); }
+@font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url("figtree-latin.woff2") format("woff2"); }
+
+:root {
+  --bg: #f9f3e7;
+  --surface: #f0e6d3;
+  --text: #1e2418;
+  --orange: #ed7f07;
+  --orange-light: #fa9b3e;
+  --green: #44a62a;
+  --link: #9c4d04;
+  --link-hover: #c66505;
+  --divider: color-mix(in srgb, var(--text) 16%, transparent);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Figtree, system-ui, sans-serif; }
+h1, h2 { font-family: Caprasimo, system-ui, sans-serif; font-weight: 400; line-height: 1.15; overflow-wrap: anywhere; }
+h1 { margin: 0 0 8px; font-size: clamp(28px, 7vw, 40px); }
+h2 { margin: 0 0 4px; font-size: 22px; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+header { border-bottom: 1px solid var(--divider); }
+header a { display: flex; align-items: center; gap: 10px; font: 20px/1.1 Caprasimo, system-ui, sans-serif; }
+header a, header a:hover { color: var(--text); text-decoration: none; }
+header a, main { max-width: 720px; margin: 0 auto; padding: 12px 16px; }
+main { padding-block: 28px 48px; }
+
+.card { margin: 24px 0; padding: 20px; background: var(--surface); border-radius: 28px; }
+.card > :last-child { margin-bottom: 0; }
+a.card { display: block; color: var(--text); text-decoration: none; }
+a.card:hover { outline: 2px solid var(--orange); }
+
+label { display: block; margin-bottom: 4px; font-weight: 600; }
+input, select, button { width: 100%; min-height: 46px; padding: 8px 18px; border: 1px solid var(--divider); border-radius: 999px; font: inherit; color: var(--text); }
+input, select { margin-bottom: 16px; background: var(--bg); }
+button { border-color: transparent; background: var(--orange); font-weight: 700; cursor: pointer; }
+button:hover { background: var(--orange-light); }
+button:disabled { opacity: .55; cursor: progress; }
+summary { margin-bottom: 12px; cursor: pointer; }
+
+/* The converter's text keeps its line breaks; long names must wrap on phones. */
+#result { white-space: pre-wrap; overflow-wrap: anywhere; }
+#result:empty { display: none; }

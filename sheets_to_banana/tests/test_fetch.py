@@ -130,3 +130,10 @@ class TestFetchCsv:
         with patch("sheets_to_banana.fetch.requests.get", side_effect=requests.exceptions.Timeout):
             with pytest.raises(Exception, match="check your internet connection"):
                 fetch_csv("https://docs.google.com/spreadsheets/d/MYID/edit")
+
+    def test_connection_error_in_browser_means_not_public(self):
+        # Browsers block the redirect to the sign-in page, which looks like a connection error.
+        with patch("sheets_to_banana.fetch.sys.platform", "emscripten"), \
+             patch("sheets_to_banana.fetch.requests.get", side_effect=requests.exceptions.ConnectionError):
+            with pytest.raises(Exception, match="doesn't look public"):
+                fetch_csv("https://docs.google.com/spreadsheets/d/MYID/edit")

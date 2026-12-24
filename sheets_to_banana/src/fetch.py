@@ -6,7 +6,14 @@ from the URL the user copies from their browser, then hit the export endpoint.
 """
 
 import re
+import sys
+
 import requests
+
+_NOT_PUBLIC = (
+    "This sheet doesn't look public. In Google Sheets: "
+    "File → Share → General access → 'Anyone with the link'."
+)
 
 
 def extract_sheet_info(url: str) -> tuple[str, str | None]:
@@ -69,6 +76,10 @@ def fetch_csv(url: str) -> str:
     try:
         response = requests.get(export_url, timeout=15)
     except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+        if sys.platform == "emscripten":
+            # In a browser, the sign-in redirect of a private sheet is blocked and
+            # looks like a connection error. The web page checks for being offline.
+            raise Exception(_NOT_PUBLIC)
         raise Exception(
             "Could not reach Google Sheets — check your internet connection and try again."
         )
@@ -76,9 +87,6 @@ def fetch_csv(url: str) -> str:
     if "text/csv" not in response.headers.get("Content-Type", ""):
         # Google redirects private sheets to an HTML sign-in page and returns 200 OK,
         # so raise_for_status() never catches this — check the content type instead.
-        raise Exception(
-            "This sheet doesn't look public. In Google Sheets: "
-            "File → Share → General access → 'Anyone with the link'."
-        )
+        raise Exception(_NOT_PUBLIC)
     response.encoding = 'utf-8'
     return response.text
